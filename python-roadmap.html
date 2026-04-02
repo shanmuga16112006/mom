@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Mastery Roadmap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #07080f;
+            --sidebar-bg: #0a0c14;
+            --card-bg: #11131f;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6b6b7b;
+            --phase-1: #7fff6e;
+            --phase-2: #4ecdc4;
+            --phase-3: #c084fc;
+            --phase-4: #ffd93d;
+            --phase-5: #ff6b6b;
+            --font-mono: 'Space Mono', monospace;
+            --font-sans: 'DM Sans', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Dot Grid Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.03) 1px, transparent 0);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px 24px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            font-family: var(--font-mono);
+        }
+
+        .overall-progress {
+            margin-bottom: 30px;
+        }
+
+        .progress-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .progress-number {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--phase-1), var(--phase-2));
+            border-radius: 4px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .phase-nav {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .phase-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .phase-nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .phase-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .phase-nav-info {
+            flex: 1;
+        }
+
+        .phase-nav-name {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .phase-nav-stats {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .phase-nav-mini-bar {
+            width: 60px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .phase-nav-mini-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reset-btn {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            color: var(--phase-5);
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 107, 107, 0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 320px;
+            padding: 40px 60px;
+            flex: 1;
+            overflow-y: auto;
+            max-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .phase-section {
+            margin-bottom: 60px;
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .phase-number {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 700;
+            opacity: 0.5;
+        }
+
+        .phase-title {
+            font-size: 28px;
+            font-weight: 700;
+            flex: 1;
+        }
+
+        .phase-badge {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid;
+        }
+
+        .phase-progress-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .phase-progress-bar {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .phase-progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .phase-progress-text {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--text-secondary);
+            min-width: 80px;
+            text-align: right;
+        }
+
+        /* Day Cards */
+        .day-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+        }
+
+        .day-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .day-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .day-card.completed {
+            opacity: 0.7;
+        }
+
+        .day-card.completed .day-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .day-card.completed::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--phase-color);
+        }
+
+        .day-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .day-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-muted);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .day-checkbox.checked {
+            background: var(--phase-color);
+            border-color: var(--phase-color);
+        }
+
+        .day-checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .day-number {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .day-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .day-description {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .day-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .tag-pill {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 4px 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            color: var(--text-secondary);
+        }
+
+        .done-badge {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            background: rgba(127, 255, 110, 0.1);
+            color: var(--phase-1);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .day-card.completed .done-badge {
+            display: flex;
+        }
+
+        .day-card-animation {
+            animation: cardPop 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes cardPop {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-content {
+                padding: 40px 30px;
+            }
+            
+            .day-cards {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 280px;
+                padding: 20px 16px;
+            }
+            
+            .main-content {
+                margin-left: 280px;
+                padding: 30px 20px;
+            }
+            
+            .day-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">🐍 Python Mastery</div>
+        
+        <div class="overall-progress">
+            <div class="progress-label">OVERALL PROGRESS</div>
+            <div class="progress-number" id="overallProgress">0/60</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="overallProgressBar" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <nav class="phase-nav" id="phaseNav">
+            <!-- Phase navigation items will be generated by JS -->
+        </nav>
+
+        <button class="reset-btn" onclick="resetAllProgress()">Reset All Progress</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Phase sections will be generated by JS -->
+    </main>
+
+    <script>
+        // Phase data with colors and day ranges
+        const phases = [
+            {
+                id: 1,
+                number: 'PHASE 01',
+                title: 'Python Foundations',
+                subtitle: 'Beginner',
+                color: '#7fff6e',
+                days: 'Days 1–15',
+                startDay: 1,
+                endDay: 15,
+                topics: [
+                    { title: 'Setup & Hello World', desc: 'Install Python, set up your IDE, write your first Hello World program', tags: ['installation', 'basics', 'print'] },
+                    { title: 'Variables & Data Types', desc: 'Learn about integers, floats, strings, booleans, and variable assignment', tags: ['variables', 'types', 'int', 'str', 'bool'] },
+                    { title: 'String Operations', desc: 'String manipulation, slicing, methods, and formatting techniques', tags: ['strings', 'methods', 'formatting'] },
+                    { title: 'Operators', desc: 'Arithmetic, comparison, and logical operators in Python', tags: ['operators', 'arithmetic', 'logic'] },
+                    { title: 'User Input & Type Casting', desc: 'Getting user input and converting between data types', tags: ['input', 'casting', 'conversion'] },
+                    { title: 'Conditionals', desc: 'if, elif, else statements for decision making in code', tags: ['conditionals', 'if', 'control flow'] },
+                    { title: 'Lists', desc: 'Creating, accessing, and manipulating list data structures', tags: ['lists', 'arrays', 'data structures'] },
+                    { title: 'Tuples & Sets', desc: 'Understanding immutable tuples and unique sets', tags: ['tuples', 'sets', 'collections'] },
+                    { title: 'Dictionaries', desc: 'Key-value pairs and dictionary operations', tags: ['dicts', 'key-value', 'mapping'] },
+                    { title: 'for Loops', desc: 'Iterating through sequences with for loops', tags: ['loops', 'iteration', 'for'] },
+                    { title: 'while Loops', desc: 'Conditional looping with while statements', tags: ['loops', 'while', 'iteration'] },
+                    { title: 'Functions Basics', desc: 'Defining and calling functions with parameters', tags: ['functions', 'def', 'parameters'] },
+                    { title: 'Scope & args/kwargs', desc: 'Variable scope and flexible function arguments', tags: ['scope', 'args', 'kwargs'] },
+                    { title: 'List Comprehensions', desc: 'Concise list creation using comprehension syntax', tags: ['comprehensions', 'lists', 'syntax'] },
+                    { title: 'Error Handling', desc: 'try-except blocks for handling exceptions gracefully', tags: ['exceptions', 'try-except', 'errors'] }
+                ]
+            },
+            {
+                id: 2,
+                number: 'PHASE 02',
+                title: 'Core Python',
+                subtitle: 'Intermediate',
+                color: '#4ecdc4',
+                days: 'Days 16–30',
+                startDay: 16,
+                endDay: 30,
+                topics: [
+                    { title: 'File Handling', desc: 'Reading from and writing to files in Python', tags: ['files', 'io', 'read', 'write'] },
+                    { title: 'Modules & Imports', desc: 'Organizing code with modules and importing functionality', tags: ['modules', 'imports', 'packages'] },
+                    { title: 'OOP Classes & Objects', desc: 'Object-oriented programming fundamentals with classes', tags: ['oop', 'classes', 'objects'] },
+                    { title: 'OOP Inheritance & Polymorphism', desc: 'Code reuse through inheritance and polymorphic behavior', tags: ['oop', 'inheritance', 'polymorphism'] },
+                    { title: 'OOP Encapsulation & Dunder Methods', desc: 'Data hiding and special methods in Python classes', tags: ['oop', 'encapsulation', 'dunder'] },
+                    { title: 'Lambda & Higher-Order Functions', desc: 'Anonymous functions and functions that work with other functions', tags: ['lambda', 'functional', 'hoc'] },
+                    { title: 'Decorators', desc: 'Enhancing functions with decorator patterns', tags: ['decorators', 'wrappers', 'patterns'] },
+                    { title: 'Generators & Iterators', desc: 'Memory-efficient iteration with generators', tags: ['generators', 'iterators', 'yield'] },
+                    { title: 'Regular Expressions', desc: 'Pattern matching with regex in Python', tags: ['regex', 'patterns', 'matching'] },
+                    { title: 'Working with JSON', desc: 'Parsing and generating JSON data', tags: ['json', 'data', 'serialization'] },
+                    { title: 'pip & Virtual Environments', desc: 'Package management and isolated Python environments', tags: ['pip', 'venv', 'packages'] },
+                    { title: 'datetime Module', desc: 'Working with dates, times, and time deltas', tags: ['datetime', 'time', 'dates'] },
+                    { title: 'Collections Module', desc: 'Advanced data structures like Counter, defaultdict, deque', tags: ['collections', 'data structures'] },
+                    { title: 'Dict & Set Comprehensions', desc: 'Efficient dictionary and set creation', tags: ['comprehensions', 'dicts', 'sets'] },
+                    { title: 'Debugging & Testing Basics', desc: 'Introduction to debugging and unit testing', tags: ['debugging', 'testing', 'unittest'] }
+                ]
+            },
+            {
+                id: 3,
+                number: 'PHASE 03',
+                title: 'Python Mastery',
+                subtitle: 'Advanced',
+                color: '#c084fc',
+                days: 'Days 31–45',
+                startDay: 31,
+                endDay: 45,
+                topics: [
+                    { title: 'Abstract Classes & Interfaces', desc: 'Designing interfaces with abstract base classes', tags: ['abc', 'interfaces', 'design'] },
+                    { title: 'Context Managers', desc: 'Managing resources with context managers and with statement', tags: ['context', 'with', 'resources'] },
+                    { title: 'Threading', desc: 'Concurrent programming with threads', tags: ['threading', 'concurrency', 'parallel'] },
+                    { title: 'Multiprocessing', desc: 'Parallel execution using multiple processes', tags: ['multiprocessing', 'parallel', 'cpu'] },
+                    { title: 'Async Python', desc: 'Asynchronous programming with async/await', tags: ['async', 'await', 'asyncio'] },
+                    { title: 'Type Hints & mypy', desc: 'Adding type annotations and static type checking', tags: ['typing', 'mypy', 'annotations'] },
+                    { title: 'Dataclasses', desc: 'Simplified class creation with dataclasses', tags: ['dataclasses', 'decorators', 'classes'] },
+                    { title: 'Memory Management & GC', desc: 'Understanding Python memory management and garbage collection', tags: ['memory', 'gc', 'performance'] },
+                    { title: 'Functional Programming Patterns', desc: 'Applying functional programming concepts in Python', tags: ['functional', 'patterns', 'paradigm'] },
+                    { title: 'Design Patterns', desc: 'Common software design patterns in Python', tags: ['patterns', 'design', 'architecture'] },
+                    { title: 'Packaging', desc: 'Creating distributable Python packages', tags: ['packaging', 'distribution', 'pypi'] },
+                    { title: 'Testing with pytest & TDD', desc: 'Advanced testing with pytest and test-driven development', tags: ['pytest', 'tdd', 'testing'] },
+                    { title: 'Logging', desc: 'Professional logging practices for applications', tags: ['logging', 'debugging', 'monitoring'] },
+                    { title: 'Performance Profiling', desc: 'Profiling and optimizing Python code performance', tags: ['profiling', 'performance', 'optimization'] },
+                    { title: 'Metaclasses & Descriptors', desc: 'Advanced metaprogramming concepts', tags: ['metaclasses', 'descriptors', 'meta'] }
+                ]
+            },
+            {
+                id: 4,
+                number: 'PHASE 04',
+                title: 'Projects & Specialization',
+                subtitle: 'Application',
+                color: '#ffd93d',
+                days: 'Days 46–55',
+                startDay: 46,
+                endDay: 55,
+                topics: [
+                    { title: 'Web Scraping', desc: 'Extracting data from websites using BeautifulSoup and requests', tags: ['scraping', 'beautifulsoup', 'requests'] },
+                    { title: 'APIs with Flask', desc: 'Building REST APIs with the Flask framework', tags: ['flask', 'api', 'rest'] },
+                    { title: 'APIs with FastAPI', desc: 'Modern API development with FastAPI', tags: ['fastapi', 'api', 'async'] },
+                    { title: 'Databases with SQLite', desc: 'Working with SQLite databases in Python', tags: ['sqlite', 'database', 'sql'] },
+                    { title: 'Data Analysis with Pandas', desc: 'Data manipulation and analysis using pandas', tags: ['pandas', 'analysis', 'data'] },
+                    { title: 'Data Visualization', desc: 'Creating charts and graphs with matplotlib and seaborn', tags: ['visualization', 'matplotlib', 'seaborn'] },
+                    { title: 'Machine Learning Intro', desc: 'Introduction to ML concepts with scikit-learn', tags: ['ml', 'sklearn', 'ai'] },
+                    { title: 'Automation', desc: 'Automating repetitive tasks with Python scripts', tags: ['automation', 'scripting', 'productivity'] },
+                    { title: 'CLI Apps', desc: 'Building command-line applications', tags: ['cli', 'terminal', 'argparse'] },
+                    { title: 'Capstone Mini Project', desc: 'Apply your skills to build a complete project', tags: ['project', 'capstone', 'portfolio'] }
+                ]
+            },
+            {
+                id: 5,
+                number: 'PHASE 05',
+                title: 'Real World Skills',
+                subtitle: 'Pro Level',
+                color: '#ff6b6b',
+                days: 'Days 56–60',
+                startDay: 56,
+                endDay: 60,
+                topics: [
+                    { title: 'Git & GitHub', desc: 'Version control and collaboration with Git', tags: ['git', 'github', 'vcs'] },
+                    { title: 'Docker', desc: 'Containerization and deployment with Docker', tags: ['docker', 'containers', 'deployment'] },
+                    { title: 'Code Quality', desc: 'Writing clean, maintainable code with best practices', tags: ['quality', 'pep8', 'linting'] },
+                    { title: 'Security Best Practices', desc: 'Writing secure Python applications', tags: ['security', 'best practices', 'safety'] },
+                    { title: 'Career & Next Steps', desc: 'Guidance on Python career paths and continued learning', tags: ['career', 'learning', 'growth'] }
+                ]
+            }
+        ];
+
+        // Load progress from localStorage
+        let completedDays = JSON.parse(localStorage.getItem('pythonMasteryProgress')) || {};
+
+        // Initialize the app
+        function init() {
+            renderPhaseNav();
+            renderMainContent();
+            updateAllProgress();
+        }
+
+        // Render sidebar phase navigation
+        function renderPhaseNav() {
+            const navContainer = document.getElementById('phaseNav');
+            navContainer.innerHTML = '';
+
+            phases.forEach(phase => {
+                const totalDays = phase.endDay - phase.startDay + 1;
+                const doneCount = countCompletedInPhase(phase);
+                const percentage = (doneCount / totalDays) * 100;
+
+                const navItem = document.createElement('div');
+                navItem.className = 'phase-nav-item';
+                navItem.onclick = () => scrollToPhase(phase.id);
+                navItem.innerHTML = `
+                    <div class="phase-dot" style="background: ${phase.color}"></div>
+                    <div class="phase-nav-info">
+                        <div class="phase-nav-name">${phase.title}</div>
+                        <div class="phase-nav-stats">${doneCount}/${totalDays} done</div>
+                    </div>
+                    <div class="phase-nav-mini-bar">
+                        <div class="phase-nav-mini-fill" style="width: ${percentage}%; background: ${phase.color}"></div>
+                    </div>
+                `;
+                navContainer.appendChild(navItem);
+            });
+        }
+
+        // Render main content
+        function renderMainContent() {
+            const container = document.getElementById('mainContent');
+            container.innerHTML = '';
+
+            phases.forEach(phase => {
+                const section = document.createElement('div');
+                section.className = 'phase-section';
+                section.id = `phase-${phase.id}`;
+                
+                const totalDays = phase.endDay - phase.startDay + 1;
+                const doneCount = countCompletedInPhase(phase);
+                const percentage = (doneCount / totalDays) * 100;
+
+                section.innerHTML = `
+                    <div class="phase-header">
+                        <span class="phase-number">${phase.number}</span>
+                        <h2 class="phase-title">${phase.title}</h2>
+                        <span class="phase-badge" style="border-color: ${phase.color}; color: ${phase.color}">${phase.days}</span>
+                    </div>
+                    <div class="phase-progress-row">
+                        <div class="phase-progress-bar">
+                            <div class="phase-progress-fill" id="phase-progress-${phase.id}" style="width: ${percentage}%; background: ${phase.color}"></div>
+                        </div>
+                        <div class="phase-progress-text" id="phase-text-${phase.id}">${doneCount}/${totalDays} (${percentage.toFixed(0)}%)</div>
+                    </div>
+                    <div class="day-cards" id="phase-cards-${phase.id}"></div>
+                `;
+
+                container.appendChild(section);
+
+                // Render day cards
+                const cardsContainer = section.querySelector(`#phase-cards-${phase.id}`);
+                phase.topics.forEach((topic, index) => {
+                    const dayNumber = phase.startDay + index;
+                    const isCompleted = completedDays[dayNumber] || false;
+                    
+                    const card = document.createElement('div');
+                    card.className = `day-card${isCompleted ? ' completed' : ''}`;
+                    card.style.setProperty('--phase-color', phase.color);
+                    card.onclick = (e) => {
+                        if (!e.target.classList.contains('day-checkbox')) {
+                            toggleDay(dayNumber, card);
+                        }
+                    };
+
+                    const tagsHtml = topic.tags.map(tag => `<span class="tag-pill">${tag}</span>`).join('');
+
+                    card.innerHTML = `
+                        <div class="day-card-header">
+                            <div class="day-checkbox ${isCompleted ? 'checked' : ''}" onclick="toggleDay(${dayNumber}, this.parentElement.parentElement)"></div>
+                            <span class="day-number">DAY ${String(dayNumber).padStart(2, '0')}</span>
+                        </div>
+                        <div class="day-title">${topic.title}</div>
+                        <div class="day-description">${topic.desc}</div>
+                        <div class="day-tags">${tagsHtml}</div>
+                        <div class="done-badge">✓ DONE</div>
+                    `;
+
+                    cardsContainer.appendChild(card);
+                });
+            });
+        }
+
+        // Count completed days in a phase
+        function countCompletedInPhase(phase) {
+            let count = 0;
+            for (let day = phase.startDay; day <= phase.endDay; day++) {
+                if (completedDays[day]) count++;
+            }
+            return count;
+        }
+
+        // Toggle day completion
+        function toggleDay(dayNumber, cardElement) {
+            if (completedDays[dayNumber]) {
+                delete completedDays[dayNumber];
+            } else {
+                completedDays[dayNumber] = true;
+            }
+
+            // Save to localStorage
+            localStorage.setItem('pythonMasteryProgress', JSON.stringify(completedDays));
+
+            // Add animation
+            cardElement.classList.add('day-card-animation');
+            setTimeout(() => {
+                cardElement.classList.remove('day-card-animation');
+            }, 300);
+
+            // Update UI
+            updateAllProgress();
+            
+            // Re-render to update all states
+            renderPhaseNav();
+            renderMainContent();
+        }
+
+        // Update all progress indicators
+        function updateAllProgress() {
+            const totalDays = 60;
+            const completedCount = Object.keys(completedDays).length;
+            const percentage = (completedCount / totalDays) * 100;
+
+            // Update overall progress
+            document.getElementById('overallProgress').textContent = `${completedCount}/${totalDays}`;
+            document.getElementById('overallProgressBar').style.width = `${percentage}%`;
+
+            // Update each phase progress
+            phases.forEach(phase => {
+                const totalInPhase = phase.endDay - phase.startDay + 1;
+                const doneInPhase = countCompletedInPhase(phase);
+                const phasePercentage = (doneInPhase / totalInPhase) * 100;
+
+                const progressBar = document.getElementById(`phase-progress-${phase.id}`);
+                const progressText = document.getElementById(`phase-text-${phase.id}`);
+                
+                if (progressBar && progressText) {
+                    progressBar.style.width = `${phasePercentage}%`;
+                    progressText.textContent = `${doneInPhase}/${totalInPhase} (${phasePercentage.toFixed(0)}%)`;
+                }
+            });
+        }
+
+        // Scroll to phase section
+        function scrollToPhase(phaseId) {
+            const section = document.getElementById(`phase-${phaseId}`);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Reset all progress
+        function resetAllProgress() {
+            const confirmed = confirm('Are you sure you want to reset all your progress? This cannot be undone.');
+            if (confirmed) {
+                completedDays = {};
+                localStorage.removeItem('pythonMasteryProgress');
+                renderPhaseNav();
+                renderMainContent();
+                updateAllProgress();
+            }
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
